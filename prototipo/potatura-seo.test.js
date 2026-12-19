@@ -64,6 +64,10 @@ function regolaSiApplica(rule,host){
   });
 }
 
+function haNoindex(rule){
+  return (rule.headers||[]).some(h=>/^x-robots-tag$/i.test(h.key)&&/\bnoindex\b/i.test(h.value));
+}
+
 function robotsNoindexSuHost(config,host){
   return (config.headers||[]).some(rule=>{
     /* Il JSON grezzo dei minimi resta noindex anche in produzione:
@@ -71,7 +75,7 @@ function robotsNoindexSuHost(config,host){
        sugli host canonici. */
     if(rule.source==='/minimi-ccnl.json')return false;
     if(!regolaSiApplica(rule,host))return false;
-    return (rule.headers||[]).some(h=>/^x-robots-tag$/i.test(h.key)&&/\bnoindex\b/i.test(h.value));
+    return haNoindex(rule);
   });
 }
 
@@ -159,9 +163,14 @@ test('robots.txt non blocca nessuna delle 20 pagine',()=>{
 
 test('vercel.json mette X-Robots-Tag noindex solo sugli host *.vercel.app',()=>{
   const config=JSON.parse(fs.readFileSync(path.join(__dirname,'..','vercel.json'),'utf8'));
-  const regole=(config.headers||[]).filter(rule=>
-    (rule.headers||[]).some(h=>/^x-robots-tag$/i.test(h.key)&&/\bnoindex\b/i.test(h.value)));
-  assert.ok(regole.length>=1,'manca la regola X-Robots-Tag');
+  const regole=(config.headers||[]).filter(haNoindex);
+  const globale=regole.find(rule=>rule.source==='/(.*)');
+  const json=regole.find(rule=>rule.source==='/minimi-ccnl.json');
+  assert.ok(globale,'manca la regola X-Robots-Tag globale /(.*)');
+  assert.ok(json,'manca la regola X-Robots-Tag su /minimi-ccnl.json');
+  assert.ok(Array.isArray(globale.has)&&globale.has.length,'noindex globale senza condizione has');
+  assert.ok(globale.has.some(cond=>cond.type==='host'&&cond.value&&cond.value.suf==='.vercel.app'),
+    'noindex globale senza has su host *.vercel.app');
   for(const rule of regole){
     if(rule.source==='/minimi-ccnl.json')continue;
     assert.ok(Array.isArray(rule.has)&&rule.has.length, 'X-Robots-Tag senza condizione has');
@@ -171,10 +180,16 @@ test('vercel.json mette X-Robots-Tag noindex solo sugli host *.vercel.app',()=>{
     'dovevalatuaral-git-seo-team.vercel.app',
     'dovevalatuaral-abc123-team.vercel.app',
     'dovevalatuaral.vercel.app',
-  ])assert.equal(robotsNoindexSuHost(config,host),true,host);
+  ]){
+    assert.equal(regolaSiApplica(globale,host),true,host);
+    assert.equal(robotsNoindexSuHost(config,host),true,host);
+  }
   for(const host of [
     'www.dovevalatuaral.com',
     'dovevalatuaral.com',
     'WWW.DOVEVALUATUARAL.COM',
-  ])assert.equal(robotsNoindexSuHost(config,host),false,host);
+  ]){
+    assert.equal(regolaSiApplica(globale,host),false,host);
+    assert.equal(robotsNoindexSuHost(config,host),false,host);
+  }
 });
