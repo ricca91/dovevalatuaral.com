@@ -2,9 +2,9 @@
   "name": "dovevalatuaral",
   "private": true,
   "scripts": {
-    "pretest": "node processo/attrezzi/genera-home.cjs && node prototipo/genera-pagine-ral.js",
+    "pretest": "node processo/attrezzi/genera-home.cjs && node prototipo/genera-pagine-ral.js && node processo/attrezzi/genera-visibilita-ai.cjs",
     "test": "node --test prototipo/*.test.js server/*.test.js",
-    "predev": "node processo/attrezzi/genera-home.cjs && node prototipo/genera-pagine-ral.js",
+    "predev": "node processo/attrezzi/genera-home.cjs && node prototipo/genera-pagine-ral.js && node processo/attrezzi/genera-visibilita-ai.cjs",
     "dev": "node processo/attrezzi/server-preview.cjs",
     "build": "node processo/attrezzi/build.cjs"
   },

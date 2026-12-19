@@ -4,6 +4,7 @@ const root=path.resolve(__dirname,'../..');
 function build(){
   require('./genera-home.cjs').generate();
   require('../../prototipo/genera-pagine-ral.js').generate();
+  require('./genera-visibilita-ai.cjs').generate();
   const output=path.join(root,'dist');
   fs.rmSync(output,{recursive:true,force:true});
   fs.cpSync(path.join(root,'prototipo'),output,{recursive:true,filter(file){
