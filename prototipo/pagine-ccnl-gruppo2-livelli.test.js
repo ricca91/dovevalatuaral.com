@@ -3,7 +3,7 @@ const fs=require('node:fs');
 const os=require('node:os');
 const path=require('node:path');
 const {test}=require('node:test');
-const {ROTTE,CONTRATTI_SEO,generate,datiLivello}=require('./genera-pagine-ccnl.js');
+const {ROTTE,NOINDEX_FOLLOW,CONTRATTI_SEO,generate,datiLivello}=require('./genera-pagine-ccnl.js');
 const {sitemap}=require('./genera-pagine-ral.js');
 
 /* Pagine livello dei cinque CCNL del gruppo 2 (RIC-140): solo i livelli
@@ -40,11 +40,13 @@ const PAGINE=[
 test('29 pagine livello per i cinque contratti, in sitemap e linkate dalla tabella',()=>{
   assert.equal(PAGINE.length,29);
   const xml=sitemap();
+  const noindex=new Set(NOINDEX_FOLLOW);
   for(const slug of ['gomma-plastica','chimico-farmaceutico','metalmeccanico-artigiano','bancari','industria-alimentare'])
     assert.deepEqual(ROTTE.filter(r=>r.startsWith(`/minimi-ccnl/${slug}/`)&&r!==`/minimi-ccnl/${slug}/`).sort(),
       PAGINE.filter(p=>p.slug===slug).map(p=>p.rotta).sort(),slug);
   for(const p of PAGINE){
-    assert.ok(xml.includes(`<loc>${ORIGIN}${p.rotta}</loc>`),`${p.rotta}: sitemap`);
+    if(noindex.has(p.rotta))assert.ok(!xml.includes(`<loc>${ORIGIN}${p.rotta}</loc>`),`${p.rotta}: fuori dalla sitemap`);
+    else assert.ok(xml.includes(`<loc>${ORIGIN}${p.rotta}</loc>`),`${p.rotta}: sitemap`);
     const tabella=leggi(`/minimi-ccnl/${p.slug}/`);
     const href=`href="../..${p.rotta}"`;
     assert.match(tabella,new RegExp(`<th scope="row"><a ${href}>`),`${p.rotta}: riga della tabella`);

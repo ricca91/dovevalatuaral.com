@@ -196,10 +196,42 @@ const HUB='/minimi-ccnl/';
 const rottaTabella=c=>`${HUB}${c.slug}/`;
 const rottaLivello=(c,codice)=>`${HUB}${c.slug}/${c.slugLivello(codice)}/`;
 
+/* Test di potatura SEO: 20 sottopagine livello deboli restano online,
+   linkate e scansionabili, ma escono dall'indice e dalla sitemap.
+   robots.txt non le blocca: Googlebot deve leggere il noindex. */
+const NOINDEX_FOLLOW=Object.freeze([
+  '/minimi-ccnl/cooperative-sociali/livello-c3/',
+  '/minimi-ccnl/metalmeccanico/livello-d1/',
+  '/minimi-ccnl/metalmeccanico-artigiano/2-livello/',
+  '/minimi-ccnl/chimico-farmaceutico/livello-c2/',
+  '/minimi-ccnl/gomma-plastica/livello-a/',
+  '/minimi-ccnl/chimico-farmaceutico/livello-b1/',
+  '/minimi-ccnl/cooperative-sociali/livello-f1/',
+  '/minimi-ccnl/chimico-farmaceutico/livello-d1/',
+  '/minimi-ccnl/chimico-farmaceutico/livello-e3/',
+  '/minimi-ccnl/gomma-plastica/livello-g/',
+  '/minimi-ccnl/metalmeccanico/livello-c1/',
+  '/minimi-ccnl/cooperative-sociali/livello-a2/',
+  '/minimi-ccnl/gomma-plastica/livello-f/',
+  '/minimi-ccnl/chimico-farmaceutico/livello-d3/',
+  '/minimi-ccnl/industria-alimentare/5-livello/',
+  '/minimi-ccnl/metalmeccanico/livello-d2/',
+  '/minimi-ccnl/cooperative-sociali/livello-c2/',
+  '/minimi-ccnl/cooperative-sociali/livello-f2/',
+  '/minimi-ccnl/metalmeccanico/livello-b3/',
+  '/minimi-ccnl/gomma-plastica/livello-e/',
+]);
+const NOINDEX=new Set(NOINDEX_FOLLOW);
+
 /* Le rotte non dipendono dalla data: sitemap e test le leggono senza
    generare niente. */
 const ROTTE=Object.freeze([HUB,
   ...CONTRATTI_SEO.flatMap(c=>[rottaTabella(c),...(c.livelli||[]).map(codice=>rottaLivello(c,codice))])]);
+for(const rotta of NOINDEX_FOLLOW){
+  if(!ROTTE.includes(rotta))throw new RangeError(`noindex su rotta inesistente: ${rotta}`);
+  if(rotta.split('/').filter(Boolean).length!==3)throw new RangeError(`noindex solo sulle sottopagine livello: ${rotta}`);
+}
+if(NOINDEX.size!==NOINDEX_FOLLOW.length)throw new RangeError('NOINDEX_FOLLOW contiene duplicati');
 
 const COMUNE='F205';
 /* Date di corresponsione dalle fonti contrattuali archiviate nel progetto:
@@ -406,11 +438,12 @@ function generate(outputDir=__dirname,{alla=oggi(),catalogo=CATALOGO}={}){
     pagine.set(dati.rotta,renderTabella({...dati,alla}));
     for(const codice of dati.seo.livelli||[]){
       const livello=datiLivello(dati.seo,codice,alla,{catalogo});
-      pagine.set(livello.rotta,renderLivello({...livello,alla}));
+      pagine.set(livello.rotta,renderLivello({...livello,alla,
+        robots:NOINDEX.has(livello.rotta)?'noindex, follow':undefined}));
     }
   }
   for(const [rotta,html] of pagine)write(path.join(outputDir,rotta,'index.html'),applicaSeo(rotta,html));
   return [...pagine.keys()];
 }
 
-module.exports={CONTRATTI_SEO,ROTTE,HUB,rottaTabella,generate,stima,datiContratto,datiLivello,ralLivelli,caloNetto};
+module.exports={CONTRATTI_SEO,ROTTE,NOINDEX_FOLLOW,HUB,rottaTabella,generate,stima,datiContratto,datiLivello,ralLivelli,caloNetto};

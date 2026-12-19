@@ -47,9 +47,10 @@ function scattiTesto(regola){
 /* I periodi sospesi sono frasi intere: vanno dopo il punto. */
 const sospensioniTesto=regola=>R.descrizioneScatti(regola).sospensioni;
 
-function layout({rotta,title,description,briciole,body,jsonLd=true}){
+function layout({rotta,title,description,briciole,body,jsonLd=true,robots}){
   const r=radice(rotta);
   const canonical=`${ORIGIN}${rotta}`;
+  const robotsMeta=robots?`<meta name="robots" content="${esc(robots)}">\n`:'';
   const ld=jsonLd?`\n<script type="application/ld+json">${JSON.stringify({
     '@context':'https://schema.org','@type':'BreadcrumbList',
     itemListElement:briciole.map((b,i)=>({'@type':'ListItem',position:i+1,name:b.nome,
@@ -67,7 +68,7 @@ function layout({rotta,title,description,briciole,body,jsonLd=true}){
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
-<meta property="og:title" content="${esc(title)}">
+${robotsMeta}<meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${canonical}">
@@ -844,7 +845,7 @@ function renderLivello(d){
   return layout({rotta,title:titoloLivello(etichetta,seo.query,r0.nettoMensile),
     description:logistica?`${etichetta} ${seo.query}: ${eur(r0.composta.baseMensile)} lordi nei mesi con EDR, RAL ${eur(r0.composta.ral)} e circa ${eur(r0.nettoMensile)} netti al mese. Con scatti, part-time e fonte.`:`${etichetta} ${seo.query}: ${eur(r0.composta.baseMensile)} lordi al mese su ${mensilitaTesto(r0.composta.mensilita)} mensilità, RAL ${eur(r0.composta.ral)} e circa ${eur(r0.nettoMensile)} netti al mese. Con scatti, part-time e fonte.`,
     briciole:[{nome:'Home',rotta:'/'},{nome:'Minimi CCNL',rotta:'/minimi-ccnl/'},
-      {nome:seo.titoloTabella,rotta:d.rottaTabella},{nome:etichetta,rotta}],body});
+      {nome:seo.titoloTabella,rotta:d.rottaTabella},{nome:etichetta,rotta}],body,robots:d.robots});
 }
 
 module.exports={renderHub,renderTabella,renderLivello,titoloLivello,calcolatore,verso,data,STATO_RINNOVO_BANCARI,statoRinnovo};

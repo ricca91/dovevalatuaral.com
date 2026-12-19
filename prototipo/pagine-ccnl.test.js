@@ -3,7 +3,7 @@ const fs=require('node:fs');
 const os=require('node:os');
 const path=require('node:path');
 const {test}=require('node:test');
-const {ROTTE,CONTRATTI_SEO,generate,datiContratto}=require('./genera-pagine-ccnl.js');
+const {ROTTE,NOINDEX_FOLLOW,CONTRATTI_SEO,generate,datiContratto}=require('./genera-pagine-ccnl.js');
 const {titoloLivello,renderHub}=require('./ccnl-page.template.js');
 const {sitemap,RALS}=require('./genera-pagine-ral.js');
 const R=require('./retribuzione-ccnl.js');
@@ -264,7 +264,11 @@ test('a una tranche nuova le pagine si rigenerano con la tabella che decorre',()
 test('un solo sitemap raccoglie RAL, CCNL e blog senza doppioni',()=>{
   const locs=[...sitemap([{slug:'prova',data_aggiornamento:'2026-09-22'}]).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
   assert.equal(new Set(locs).size,locs.length);
-  for(const rotta of ROTTE)assert.ok(locs.includes(`${ORIGIN}${rotta}`),rotta);
+  const noindex=new Set(NOINDEX_FOLLOW);
+  for(const rotta of ROTTE){
+    if(noindex.has(rotta))assert.ok(!locs.includes(`${ORIGIN}${rotta}`),`${rotta}: fuori dalla sitemap`);
+    else assert.ok(locs.includes(`${ORIGIN}${rotta}`),rotta);
+  }
   for(const ral of RALS)assert.ok(locs.includes(`${ORIGIN}/ral-${ral}-netto/`));
   assert.ok(locs.includes(`${ORIGIN}/blog/prova/`));
 });
