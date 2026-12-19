@@ -6,6 +6,8 @@ const { resolve } = require('node:path');
 const root = resolve(__dirname, '..');
 const publicDir = __dirname;
 const canonicalOrigin = 'https://www.dovevalatuaral.com';
+const { ROTTE, NOINDEX_FOLLOW } = require('./genera-pagine-ccnl.js');
+const noindexFollow = new Set(NOINDEX_FOLLOW);
 const publicPages = [
   ['index.html', `${canonicalOrigin}/`],
   ['come-ho-lavorato.html', `${canonicalOrigin}/come-ho-lavorato.html`],
@@ -21,7 +23,7 @@ const publicPages = [
     const ral = 20000 + index * 5000;
     return [`ral-${ral}-netto/index.html`, `${canonicalOrigin}/ral-${ral}-netto/`];
   }),
-  ...require('./genera-pagine-ccnl.js').ROTTE.map((rotta) => [`${rotta.slice(1)}index.html`, `${canonicalOrigin}${rotta}`]),
+  ...ROTTE.map((rotta) => [`${rotta.slice(1)}index.html`, `${canonicalOrigin}${rotta}`]),
 ];
 // Le pagine stanno a profondità diverse: le risorse condivise si
 // raggiungono risalendo fino alla radice.
@@ -57,7 +59,12 @@ test('ogni pagina pubblica ha title, description e self-canonical univoci', () =
       oneMatch(head, /<link\s+rel="canonical"\s+href="([^"]+)"\s*\/?>/gi, `${file}: canonical`),
       expectedCanonical,
     );
-    assert.doesNotMatch(html, /<meta\s+name="robots"\s+content="[^"]*noindex/i);
+    const rotta = expectedCanonical.slice(canonicalOrigin.length);
+    if (noindexFollow.has(rotta)) {
+      assert.match(head, /<meta\s+name="robots"\s+content="noindex, follow"\s*\/?>/i);
+    } else {
+      assert.doesNotMatch(html, /<meta\s+name="robots"\s+content="[^"]*noindex/i);
+    }
   }
 });
 
@@ -92,7 +99,10 @@ test('sitemap contiene esattamente le pagine pubbliche self-canonical', () => {
   assert.match(sitemap, /<urlset\s+xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   const {readArticles}=require('./genera-articoli.js');
-  assert.deepEqual(locations, [...publicPages.map(([, canonical]) => canonical), `${canonicalOrigin}/blog/`, ...readArticles().map(a=>`${canonicalOrigin}/blog/${a.slug}/`)]);
+  const indicizzate = publicPages
+    .map(([, canonical]) => canonical)
+    .filter((canonical) => !noindexFollow.has(canonical.slice(canonicalOrigin.length)));
+  assert.deepEqual(locations, [...indicizzate, `${canonicalOrigin}/blog/`, ...readArticles().map(a=>`${canonicalOrigin}/blog/${a.slug}/`)]);
   for (const location of locations) {
     assert.doesNotMatch(location, /prototype-|jethr\.riccsartori\.com|\?/);
   }
