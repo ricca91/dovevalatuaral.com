@@ -27,7 +27,8 @@ function write(file,contents){
    generatori (RAL, minimi CCNL, blog) invece di lasciare che ognuno
    scriva la propria e sovrascriva quella dell'altro. */
 function sitemap(articles=[]){
-  const locations=[...PUBLIC_PAGES,...RALS.map(ral=>`${ORIGIN}/ral-${ral}-netto/`),...ccnl.ROTTE.map(rotta=>`${ORIGIN}${rotta}`),`${ORIGIN}/blog/`,...articles.map(a=>`${ORIGIN}/blog/${a.slug}/`)];
+  const noindex=new Set(ccnl.NOINDEX_FOLLOW);
+  const locations=[...PUBLIC_PAGES,...RALS.map(ral=>`${ORIGIN}/ral-${ral}-netto/`),...ccnl.ROTTE.filter(rotta=>!noindex.has(rotta)).map(rotta=>`${ORIGIN}${rotta}`),`${ORIGIN}/blog/`,...articles.map(a=>`${ORIGIN}/blog/${a.slug}/`)];
   const updated=new Map(articles.map(a=>[`${ORIGIN}/blog/${a.slug}/`,a.data_aggiornamento]));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${locations.map(location=>`  <url>\n    <loc>${location}</loc>${updated.has(location)?`\n    <lastmod>${updated.get(location)}</lastmod>`:''}\n  </url>`).join('\n')}\n</urlset>\n`;
 }
