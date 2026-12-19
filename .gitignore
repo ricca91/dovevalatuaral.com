@@ -22,6 +22,9 @@ dist/
 /prototipo/minimi-ccnl/
 /prototipo/blog/
 /prototipo/sitemap.xml
+/prototipo/llms.txt
+/prototipo/minimi-ccnl.json
+/prototipo/cf569fdba5cd7e6945f2922d6efa8b6f.txt
 
 # Segreti locali
 .env

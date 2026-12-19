@@ -3,7 +3,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const port=4182,root=path.resolve(__dirname,'../../prototipo');
 process.env.NON_DEV_ORIGIN='http://127.0.0.1:'+port;
 const handlers={risultato:require('../../api/risultato.js'),'risultato-immagine':require('../../api/risultato-immagine.js')};
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.xml':'application/xml','.txt':'text/plain'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.xml':'application/xml','.txt':'text/plain','.json':'application/json; charset=utf-8'};
 http.createServer((req,res)=>{
   const url=new URL(req.url,'http://127.0.0.1:'+port);
   const match=url.pathname.match(/^\/(risultato|risultato-immagine)\/([^/]+)\/([^/]+)\/([^/]+)$/);

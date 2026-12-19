@@ -46,6 +46,15 @@
           "value": "noindex"
         }
       ]
+    },
+    {
+      "source": "/minimi-ccnl.json",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ]
 }
