@@ -475,6 +475,32 @@ body{padding-bottom:0}
 
     </div>
   </div>
+    <aside class="iscrizione-box" data-iscrizione-box>
+  <p class="iscrizione-box__titolo" id="iscrizione-generale-titolo">Resta aggiornato su CCNL e stipendio netto</p>
+  <p class="iscrizione-box__sotto">Ti avvisiamo quando cambiano le aliquote 2026 o si rinnova il tuo CCNL. Niente spam, disiscrizione in un clic.</p>
+  <form class="iscrizione-form" data-iscrizione-form aria-labelledby="iscrizione-generale-titolo" novalidate>
+    <div class="iscrizione-form__riga">
+      <div class="field">
+        <label class="label" for="iscrizione-generale-email">Email</label>
+        <input class="input" id="iscrizione-generale-email" data-iscrizione-campo name="email" type="email" required autocomplete="email" maxlength="254" placeholder="nome@email.it">
+      </div>
+      <div class="field">
+        <label class="label" for="iscrizione-generale-ccnl">CCNL <span class="hint">(facoltativo)</span></label>
+        <select class="select" id="iscrizione-generale-ccnl" data-iscrizione-campo name="ccnl"><option value="">Tutti / Nessun CCNL specifico</option><option value="commercio">CCNL Commercio</option><option value="metalmeccanico">CCNL Metalmeccanico</option><option value="pubblici-esercizi">CCNL Pubblici esercizi (FIPE)</option><option value="turismo">CCNL Turismo</option><option value="agenzie-di-viaggio">CCNL Agenzie di viaggio e tour operator</option><option value="logistica">CCNL Logistica e trasporto merci</option><option value="multiservizi">CCNL Multiservizi e pulizie</option><option value="studi-professionali">CCNL Studi professionali</option><option value="cooperative-sociali">CCNL Cooperative sociali</option><option value="dmo">CCNL DMO, distribuzione moderna</option><option value="metalmeccanico-confapi">CCNL Metalmeccanico Confapi</option><option value="grafici-editoriali">CCNL Grafici editoriali</option><option value="poligrafici">CCNL Poligrafici</option><option value="vetro">CCNL Vetro</option><option value="metalmeccanico-artigiano">CCNL Metalmeccanico artigiano</option><option value="industria-alimentare">CCNL Industria alimentare</option><option value="chimico-farmaceutico">CCNL Chimico farmaceutico</option><option value="gomma-plastica">CCNL Gomma plastica</option><option value="bancari">CCNL Bancari (ABI)</option></select>
+      </div>
+    </div>
+    <label class="check iscrizione-form__consenso">
+      <input data-iscrizione-campo type="checkbox" name="consenso" value="true" required>
+      <span>Ho letto la <a href="/privacy/">privacy policy</a> e voglio ricevere aggiornamenti su CCNL e stipendio netto.</span>
+    </label>
+    <div class="iscrizione-hp" aria-hidden="true">
+      <label for="iscrizione-generale-sito">Sito web</label>
+      <input id="iscrizione-generale-sito" data-iscrizione-campo name="sito_web" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <button class="btn btn--primary" data-iscrizione-campo type="submit">Avvisami</button>
+    <p class="iscrizione-form__stato" data-iscrizione-stato aria-live="polite"></p>
+  </form>
+</aside>
     <section class="sec">
       <span class="no">§ 01</span>
       <div class="eyebrow">Prima di calcolare</div>
@@ -527,7 +553,7 @@ body{padding-bottom:0}
   </details></div></div>
     </section>
   </div>
-  <footer class="calc-footer">Dove va la tua RAL · di <a href="https://www.linkedin.com/in/riccsartori/">Riccardo Sartori</a> · <a href="metodo-e-fonti.html">Metodo e fonti</a> · <a href="minimi-ccnl/">Minimi CCNL</a> · <a href="metodo-e-fonti.html#segnala-errore">Contatti e segnalazioni</a></footer>
+  <footer class="calc-footer">Dove va la tua RAL · di <a href="https://www.linkedin.com/in/riccsartori/">Riccardo Sartori</a> · <a href="metodo-e-fonti.html">Metodo e fonti</a> · <a href="minimi-ccnl/">Minimi CCNL</a> · <a href="/privacy/">Privacy</a> · <a href="metodo-e-fonti.html#segnala-errore">Contatti e segnalazioni</a></footer>
   <dialog class="egg-modal" id="egg"><p>Questa non è più una RAL.<br>È un pre-seed!</p></dialog></div></div><!-- HOME_STATIC_END -->
 <script src="site-nav.js" async></script>
 <script src="calcolatore-avvio.js" defer onerror="document.getElementById('avvio-messaggio').textContent='Il calcolatore non si è caricato. Riprova.';document.getElementById('avvio-riprova').hidden=false"></script>
@@ -540,6 +566,8 @@ body{padding-bottom:0}
 <script src="sezioni.js" defer onerror="document.documentElement.dataset.calcError='true'"></script>
 <script src="compara.js" defer onerror="document.documentElement.dataset.calcError='true'"></script>
 
+<script src="iscrizione-box.js" defer></script>
+<script src="iscrizione-ui.js" defer></script>
 <script src="home-ui.js" defer onerror="document.documentElement.dataset.calcError='true'"></script>
 </body>
 </html>
