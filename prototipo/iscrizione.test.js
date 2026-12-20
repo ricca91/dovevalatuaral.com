@@ -32,7 +32,8 @@ test('privacy: esiste in prototipo, noindex follow, canonical, fuori sitemap',()
   assert.match(html,/<meta name="robots" content="noindex, follow">/);
   assert.match(html,/<link rel="canonical" href="https:\/\/www\.dovevalatuaral\.com\/privacy\/">/);
   assert.match(html,/Riccardo Sartori/);
-  assert.match(html,/ciao@dovevalatuaral\.com/);
+  assert.match(html,/info@dovevalatuaral\.com/);
+  assert.doesNotMatch(html,/ciao@dovevalatuaral\.com/);
   assert.match(html,/eu-central-1/);
   assert.match(html,/Google Analytics 4/);
   assert.match(html,/DataFast/);
