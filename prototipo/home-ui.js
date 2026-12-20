@@ -609,11 +609,14 @@ function pagina(res,st){
       <div class="mini"><span>Netto annuo</span>
         <b>${eur(res.kpi.nettoAnnuo)}</b></div>
     </div></div></div>
-    ${secs.map(sez).join('')}
+    ${sez(secs[0],0)}
+    <div class="pg">${iscrizioneHome()}</div>
+    ${secs.slice(1).map((s,i)=>sez(s,i+1)).join('')}
     ${calcFooter()}
     ${eggDialog()}`;
 }
-const calcFooter=()=>`<footer class="calc-footer">Dove va la tua RAL · di <a href="https://www.linkedin.com/in/riccsartori/">Riccardo Sartori</a> · <a href="metodo-e-fonti.html">Metodo e fonti</a> · <a href="minimi-ccnl/">Minimi CCNL</a> · <a href="metodo-e-fonti.html#segnala-errore">Contatti e segnalazioni</a></footer>`;
+const iscrizioneHome=()=>ISCRIZIONE_BOX.box({privacyHref:'/privacy/'});
+const calcFooter=()=>`<footer class="calc-footer">Dove va la tua RAL · di <a href="https://www.linkedin.com/in/riccsartori/">Riccardo Sartori</a> · <a href="metodo-e-fonti.html">Metodo e fonti</a> · <a href="minimi-ccnl/">Minimi CCNL</a> · <a href="/privacy/">Privacy</a> · <a href="metodo-e-fonti.html#segnala-errore">Contatti e segnalazioni</a></footer>`;
 const eggDialog=()=>`<dialog class="egg-modal" id="egg"><p>Questa non è più una RAL.<br>È un pre-seed!</p></dialog>`;
 /* I cinque contratti con più clic organici a inizio ottobre 2026: le
    pagine dei minimi fanno quasi tutta la ricerca, e la home non le
@@ -633,6 +636,7 @@ function minimiCcnl(){
 }
 function vuoto(st){
   return `<div class="pg">${form(st)}
+    ${iscrizioneHome()}
     <section class="sec">
       <span class="no">§ 01</span>
       <div class="eyebrow">Prima di calcolare</div>

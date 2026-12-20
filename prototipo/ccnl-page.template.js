@@ -1,6 +1,7 @@
 const {eur}=require('./motore.js');
 const {ORIGIN}=require('./ral-page.template.js');
 const R=require('./retribuzione-ccnl.js');
+const {box:boxIscrizione}=require('./iscrizione-box.js');
 
 /* ------------------------------------------------------------
    Template delle pagine dei minimi CCNL: hub, tabella per
@@ -88,8 +89,9 @@ ${robotsMeta}<meta property="og:title" content="${esc(title)}">
 <main id="contenuto" class="ral-main ccnl-main"><div class="shell">
 ${body}
 </div></main>
-<footer class="footer ral-footer"><div class="shell"><span>© 2026 Dove va la tua RAL</span><span class="ral-footer__links"><a href="https://www.linkedin.com/in/riccsartori/">Riccardo Sartori</a><a href="${verso(rotta,'/metodo-e-fonti.html')}">Metodo e fonti</a><a href="${verso(rotta,'/minimi-ccnl/')}">Tutti i minimi CCNL</a><a href="${verso(rotta,'/metodo-e-fonti.html#segnala-errore')}">Contatti</a></span></div></footer>
-<script src="${r}site-nav.js"></script></body>
+<footer class="footer ral-footer"><div class="shell"><span>© 2026 Dove va la tua RAL</span><span class="ral-footer__links"><a href="https://www.linkedin.com/in/riccsartori/">Riccardo Sartori</a><a href="${verso(rotta,'/metodo-e-fonti.html')}">Metodo e fonti</a><a href="${verso(rotta,'/minimi-ccnl/')}">Tutti i minimi CCNL</a><a href="/privacy/">Privacy</a><a href="${verso(rotta,'/metodo-e-fonti.html#segnala-errore')}">Contatti</a></span></div></footer>
+<script src="${r}site-nav.js"></script>
+<script src="${r}iscrizione-ui.js" defer></script></body>
 </html>
 `;
 }
@@ -157,6 +159,7 @@ function renderHub({contratti,alla}){
   <section class="hub-grid" aria-label="Elenco dei contratti">${contratti.map(card).join('\n      ')}</section>
   <aside class="personalize"><a class="btn btn--primary btn--lg" href="${calcolatore(rotta,{ccnl:contratti[0].contratto.id})}">Calcola il tuo livello →</a><p>Aggiungi anzianità, superminimo e orario ridotto nel calcolatore CCNL e livello.</p></aside>
   ${comeVerifico(rotta)}
+  ${boxIscrizione({privacyHref:'/privacy/'})}
   <p class="ral-disclaimer">${PROFILO} Tabelle in vigore al ${data(alla)}. Non costituisce consulenza fiscale o del lavoro.</p>`;
   return layout({rotta,title:'Minimi CCNL 2026: tabelle retributive, lordo e netto per livello',
     description:`Tabelle retributive 2026 di ${contratti.length} CCNL, dal Commercio ai Bancari: minimo lordo mensile, RAL e netto stimato per ogni livello, con fonti e decorrenze.`,
@@ -623,6 +626,7 @@ function renderTabella(d){
   ${ponteMetalmeccanico(d)}
   ${conSezioni?`<nav class="ccnl-indice" aria-label="Sezioni del contratto"><span class="micro">Sezioni</span>${sezioni.map(s=>`<a href="#${esc(s.sezione)}">${esc(s.nome)}</a>`).join('')}</nav>`:''}
   ${blocchi}
+  ${boxIscrizione({slug:seo.slug,titolo:seo.titoloTabella,privacyHref:'/privacy/'})}
   ${aumentiDalDataset(d)}
   ${livelliCcnl(d)}
   ${faqMetalmeccanicoArtigiano(d)}

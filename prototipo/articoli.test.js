@@ -84,7 +84,7 @@ test('build reale: pubblica HTML e asset, esclude sorgenti e bozze; errore resti
   const run=()=>require('node:child_process').spawnSync(process.execPath,['processo/attrezzi/build.cjs'],{cwd:root,encoding:'utf8'});
   let result=run();assert.equal(result.status,0,result.stderr);
   const dist=path.join(root,'dist');
-  for(const file of ['index.html','draftsman.css','site-nav.js','blog/index.html','blog/articolo-demo/index.html','ral-30000-netto/index.html','sitemap.xml','llms.txt','minimi-ccnl.json'])assert.ok(fs.existsSync(path.join(dist,file)),file);
+  for(const file of ['index.html','draftsman.css','site-nav.js','blog/index.html','blog/articolo-demo/index.html','ral-30000-netto/index.html','sitemap.xml','llms.txt','minimi-ccnl.json','privacy/index.html','iscrizione-ui.js','iscrizione-box.js'])assert.ok(fs.existsSync(path.join(dist,file)),file);
   for(const file of ['articoli','blog/bozza','articolo.template.js','articoli.test.js','README.md','articoli-parser.js'])assert.ok(!fs.existsSync(path.join(dist,file)),file);
   save(sources,sample.replace('title_seo:','campo_errato:'));
   result=run();assert.equal(result.status,1);assert.match(result.stderr,/title_seo/);

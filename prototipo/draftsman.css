@@ -634,3 +634,19 @@ p:last-child{margin-bottom:0}
 .avvio--pronto{visibility:hidden}
 .avvio button{font:inherit;text-decoration:underline;cursor:pointer}
 [data-avvio-disabled]{cursor:wait}
+
+/* Iscrizione agli avvisi CCNL e netto: box discreto, stesso sistema. */
+.iscrizione-box{margin:clamp(28px,4vw,48px) 0;padding:clamp(18px,3vw,28px);
+  border:var(--bw) solid var(--line-strong);background:var(--bg-raised)}
+.iscrizione-box__titolo{margin:0 0 var(--s-2);font-family:var(--font-display);font-weight:800;
+  font-stretch:var(--wdth);font-size:clamp(1.15rem,2vw,1.45rem);letter-spacing:var(--ls-heading);line-height:1.2}
+.iscrizione-box__sotto{margin:0 0 var(--s-5);max-width:62ch;color:var(--fg-muted);font-size:var(--t-sm);line-height:1.55}
+.iscrizione-form{display:grid;gap:var(--s-4)}
+.iscrizione-form__riga{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s-4)}
+.iscrizione-form__consenso{align-items:flex-start;max-width:62ch}
+.iscrizione-form .btn{justify-self:start}
+.iscrizione-form__stato{margin:0;min-height:1.4em;font:400 var(--t-sm)/1.5 var(--font-mono);color:var(--fg-muted)}
+.iscrizione-form__stato[data-tipo="ok"],.iscrizione-form__stato[data-tipo="gia"]{color:var(--fg)}
+.iscrizione-form__stato[data-tipo="errore"]{color:var(--err-text)}
+.iscrizione-hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+@media(max-width:700px){.iscrizione-form__riga{grid-template-columns:1fr}.iscrizione-form .btn{width:100%}}
